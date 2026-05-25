@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAZZABLOX AI Gaming — Next-Gen Casino Intelligence Platform</title>
+<meta name="description" content="AI-powered gaming platform featuring AI Keno, AI CrossLotto, and 500+ intelligent agents. Built by DAZZABLOX AI Gaming Pty Ltd.">
+<meta property="og:title" content="DAZZABLOX AI Gaming — Next-Gen Casino Intelligence">
+<meta property="og:description" content="Two AI game engines. One transparent architecture. Play AI Keno and AI CrossLotto powered by the Hermes Swarm.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-dazzablox.online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai-dazzablox.online">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   DAZZABLOX AI GAMING — PORTAL v3.0
+   Architecture: Component-Island Pattern (developer-roadmap)
+   Engine: Codex + Claude Opus 4 + Gemini 2.5 Pro
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-deep: #06080f;
+  --bg-surface: #0d1017;
+  --bg-card: rgba(15, 18, 30, 0.75);
+  --bg-card-hover: rgba(20, 24, 40, 0.85);
+  --border-dim: rgba(255,255,255,0.06);
+  --border-active: rgba(0,229,160,0.3);
+  --primary: #0f6fff;
+  --accent: #00e5a0;
+  --accent-dim: rgba(0,229,160,0.15);
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --gold: #f59e0b;
+  --red: #ef4444;
+  --cyan: #06b6d4;
+  --text: #e8eaf2;
+  --text-dim: #727586;
+  --text-muted: #4a4d5e;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --glass: blur(20px) saturate(1.2);
+  --shadow-glow: 0 0 40px rgba(0,229,160,0.08);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── BOOT SEQUENCE ─── */
+#boot-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--bg-deep);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#boot-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.boot-hex {
+  width: 80px; height: 80px; position: relative; margin-bottom: 32px;
+}
+.boot-hex::before {
+  content: '⬡'; font-size: 80px; color: var(--accent);
+  animation: hexSpin 3s linear infinite;
+  filter: drop-shadow(0 0 20px var(--accent));
+}
+@keyframes hexSpin { to { transform: rotate(360deg); } }
+
+.boot-title {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  color: var(--accent); letter-spacing: 4px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.boot-bar-track {
+  width: 320px; height: 3px; background: rgba(255,255,255,0.08);
+  border-radius: 4px; overflow: hidden; margin-bottom: 16px;
+}
+.boot-bar-fill {
+  height: 100%; width: 0%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--primary), var(--purple));
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.boot-stats {
+  display: flex; gap: 32px; margin-bottom: 20px;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim);
+}
+.boot-stats span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.boot-stats .val { font-size: 1.1rem; color: var(--accent); font-weight: 600; }
+
+.boot-log {
+  width: 320px; height: 120px; overflow: hidden;
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--text-dim); text-align: left;
+}
+.boot-log div { opacity: 0; transform: translateY(8px); animation: logIn 0.3s forwards; }
+.boot-log .success { color: var(--accent); }
+@keyframes logIn { to { opacity: 1; transform: translateY(0); } }
+
+/* ─── PARTICLES ─── */
+#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ─── COMMAND MENU (Ctrl+K) ─── */
+.cmd-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+  display: none; align-items: flex-start; justify-content: center;
+  padding-top: 20vh;
+}
+.cmd-overlay.active { display: flex; }
+
+.cmd-box {
+  width: 520px; max-width: 90vw; background: var(--bg-surface);
+  border: 1px solid var(--border-dim); border-radius: var(--radius);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5); overflow: hidden;
+  animation: cmdIn 0.2s ease;
+}
+@keyframes cmdIn { from { opacity: 0; transform: translateY(-16px) scale(0.97); } }
+
+.cmd-input-wrap {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border-dim);
+}
+.cmd-input-wrap svg { color: var(--text-dim); flex-shrink: 0; }
+.cmd-input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-size: 1rem; font-family: var(--font-body);
+}
+.cmd-input::placeholder { color: var(--text-muted); }
+.cmd-kbd { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);
+  background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; }
+
+.cmd-results { max-height: 320px; overflow-y: auto; padding: 8px; }
+.cmd-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background 0.15s;
+  font-size: 0.9rem; color: var(--text-dim);
+}
+.cmd-item:hover, .cmd-item.active { background: var(--accent-dim); color: var(--text); }
+.cmd-item .icon { font-size: 1.2rem; }
+.cmd-item .label { flex: 1; }
+.cmd-item .shortcut { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
+
+/* ─── TOAST ─── */
+.toast-container {
+  position: fixed; top: 20px; right: 20px; z-index: 9500;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  background: var(--bg-surface); border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm); padding: 12px 20px;
+  font-size: 0.85rem; color: var(--text);
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  animation: toastIn 0.3s ease; min-width: 280px;
+}
+.toast.out { animation: toastOut 0.3s ease forwards; }
+.toast .icon { font-size: 1.2rem; }
+.toast.success { border-left: 3px solid var(--accent); }
+.toast.info { border-left: 3px solid var(--primary); }
+.toast.warning { border-left: 3px solid var(--gold); }
+@keyframes toastIn { from { opacity: 0; transform: translateX(40px); } }
+@keyframes toastOut { to { opacity: 0; transform: translateX(40px); } }
+
+/* ─── HEADER ─── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(6,8,15,0.85); backdrop-filter: var(--glass);
+  border-bottom: 1px solid var(--border-dim);
+  transition: var(--transition);
+}
+.header-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 64px;
+}
+.logo {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 1.1rem; letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+.header-nav { display: flex; align-items: center; gap: 6px; }
+.nav-link {
+  color: var(--text-dim); text-decoration: none; font-size: 0.8rem;
+  font-weight: 500; padding: 8px 14px; border-radius: var(--radius-sm);
+  transition: var(--transition); letter-spacing: 0.02em;
+}
+.nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.nav-link.active { color: var(--accent); background: var(--accent-dim); }
+
+.cmd-trigger {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm); padding: 6px 12px;
+  color: var(--text-muted); font-size: 0.78rem; cursor: pointer;
+  transition: var(--transition);
+}
+.cmd-trigger:hover { border-color: var(--accent); color: var(--text-dim); }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.btn-primary {
+  background: var(--accent); color: #000; font-weight: 700;
+  padding: 8px 20px; border-radius: var(--radius-sm); border: none;
+  font-size: 0.8rem; cursor: pointer; transition: var(--transition);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover { background: #00ffa8; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,229,160,0.3); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; min-height: 100vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 24px 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(15,111,255,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(168,85,247,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, rgba(0,229,160,0.05) 0%, transparent 70%);
+}
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-dim); border: 1px solid rgba(0,229,160,0.2);
+  border-radius: 100px; padding: 6px 16px; margin-bottom: 28px;
+  font-size: 0.75rem; font-weight: 600; color: var(--accent);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-badge .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+  animation: pulse 2s ease infinite; }
+
+.hero-title {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900; line-height: 1.05; letter-spacing: -1px;
+  margin-bottom: 20px; animation: fadeInUp 0.6s ease 0.4s both;
+}
+.hero-title .gradient {
+  background: linear-gradient(135deg, var(--accent), var(--primary), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-size: 200% 200%; animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+.hero-desc {
+  font-size: 1.15rem; color: var(--text-dim); max-width: 620px;
+  margin: 0 auto 36px; line-height: 1.7; font-weight: 400;
+  animation: fadeInUp 0.6s ease 0.6s both;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease 0.8s both;
+}
+.btn-hero {
+  padding: 14px 32px; border-radius: var(--radius-sm); font-weight: 700;
+  font-size: 0.9rem; cursor: pointer; transition: var(--transition);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  border: none; letter-spacing: 0.02em;
+}
+.btn-hero.primary { background: var(--accent); color: #000; }
+.btn-hero.primary:hover { background: #00ffa8; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,160,0.3); }
+.btn-hero.secondary { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border-dim); }
+.btn-hero.secondary:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+/* ─── LIVE STATS BAR ─── */
+.stats-bar {
+  position: relative; z-index: 2; padding: 0 24px;
+  margin-top: -40px; margin-bottom: 60px;
+}
+.stats-bar-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+  background: var(--border-dim); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-glow);
+}
+.stat-cell {
+  background: var(--bg-card); padding: 24px 20px;
+  text-align: center; backdrop-filter: var(--glass);
+}
+.stat-cell:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.stat-cell:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.stat-value {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+  margin-bottom: 4px;
+}
+.stat-value.green { color: var(--accent); }
+.stat-value.blue { color: var(--primary); }
+.stat-value.purple { color: var(--purple); }
+.stat-value.gold { color: var(--gold); }
+.stat-value.pink { color: var(--pink); }
+.stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+
+/* ─── SECTION ─── */
+.section { padding: 80px 24px; position: relative; z-index: 2; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; font-weight: 600; color: var(--accent);
+  letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px;
+}
+.section-desc { color: var(--text-dim); max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
+
+/* ─── GAME CARDS ─── */
+.games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+.game-card {
+  background: var(--bg-card); border: 1px solid var(--border-dim);
+  border-radius: var(--radius); overflow: hidden;
+  transition: var(--transition); position: relative;
+  cursor: pointer; text-decoration: none; color: inherit;
+  display: flex; flex-direction: column;
+}
+.game-card:hover {
+  border-color: var(--border-active); transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,229,160,0.1);
+}
+
+.game-visual {
+  height: 240px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.game-visual.keno {
+  background: linear-gradient(135deg, #0a1628, #0f2847);
+}
+.game-visual.lotto {
+  background: linear-gradient(135deg, #1a0a2e, #2d1052);
+}
+
+.game-visual canvas { position: absolute; inset: 0; }
+
+.game-icon { font-size: 4rem; position: relative; z-index: 2;
+  filter: drop-shadow(0 0 30px rgba(0,229,160,0.3)); }
+
+.game-jackpot {
+  position: absolute; top: 16px; right: 16px; z-index: 3;
+  background: linear-gradient(135deg, var(--gold), #d97706);
+  color: #000; padding: 4px 12px; border-radius: 100px;
+  font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; gap: 4px;
+  animation: pulse 3s ease infinite;
+}
+
+.game-live-badge {
+  position: absolute; top: 16px; left: 16px; z-index: 3;
+  background: rgba(239,68,68,0.9); color: #fff;
+  padding: 3px 10px; border-radius: 100px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+  display: flex; align-items: center; gap: 5px;
+}
+.game-live-badge .dot { width: 5px; height: 5px; background: #fff; border-radius: 50%;
+  animation: pulse 1.5s ease infinite; }
+
+.game-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.game-category { font-size: 0.7rem; color: var(--accent); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+.game-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 8px; }
+.game-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 20px; flex: 1; }
+
+.game-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.game-tag {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border-dim);
+  padding: 4px 10px; border-radius: 100px; font-size: 0.68rem;
+  color: var(--text-dim); font-weight: 500;
+}
+
+.game-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 16px; border-top: 1px solid var(--border-dim);
+}
+.game-stats { display: flex; gap: 16px; }
+.game-stat { text-align: center; }
+.game-stat-val { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; }
+.game-stat-label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; }
+
+.game-play-btn {
+  background: var(--accent); color: #000; font-weight: 700;
+  padding: 8px 20px; border-radius: var(--radius-sm); border: none;
+  font-size: 0.78rem; cursor: pointer; transition: var(--transition);
+}
+.game-play-btn:hover { background: #00ffa8; }
+
+/* ─── AI ENGINE CARDS ─── */
+.engines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.engine-card {
+  background: var(--bg-card); border: 1px solid var(--border-dim);
+  border-radius: var(--radius); padding: 24px;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.engine-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.engine-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.engine-card.claude::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.engine-card.gemini::before { background: linear-gradient(90deg, #0f6fff, #06b6d4); }
+.engine-card.codex::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.engine-card.grok::before { background: linear-gradient(90deg, #8b5cf6, #a855f7); }
+.engine-card.llama::before { background: linear-gradient(90deg, #ec4899, #f472b6); }
+.engine-card.deepseek::before { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+
+.engine-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.engine-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 800;
+}
+.engine-card.claude .engine-icon { background: linear-gradient(135deg, #d97706, #f59e0b); color: #000; }
+.engine-card.gemini .engine-icon { background: linear-gradient(135deg, #0f6fff, #06b6d4); color: #fff; }
+.engine-card.codex .engine-icon { background: linear-gradient(135deg, #10b981, #34d399); color: #000; }
+.engine-card.grok .engine-icon { background: linear-gradient(135deg, #8b5cf6, #a855f7); color: #fff; }
+.engine-card.llama .engine-icon { background: linear-gradient(135deg, #ec4899, #f472b6); color: #fff; }
+.engine-card.deepseek .engine-icon { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #fff; }
+
+.engine-name { font-weight: 700; font-size: 0.95rem; }
+.engine-provider { font-size: 0.7rem; color: var(--text-muted); }
+.engine-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.engine-metric { text-align: center; padding: 8px; background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); }
+.engine-metric-val { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.engine-metric-label { font-size: 0.6rem; color: var(--text-muted); }
+
+/* ─── LEADERBOARD ─── */
+.leaderboard { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+.lb-table { background: var(--bg-card); border: 1px solid var(--border-dim);
+  border-radius: var(--radius); overflow: hidden; }
+.lb-header { display: grid; grid-template-columns: 50px 1fr 100px 100px 100px;
+  padding: 12px 20px; background: rgba(255,255,255,0.02);
+  font-size: 0.7rem; color: var(--text-muted); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border-dim); }
+.lb-row { display: grid; grid-template-columns: 50px 1fr 100px 100px 100px;
+  padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: background 0.15s; font-size: 0.85rem; }
+.lb-row:hover { background: rgba(255,255,255,0.02); }
+.lb-rank { font-family: var(--font-display); font-weight: 700; }
+.lb-rank.gold { color: var(--gold); }
+.lb-rank.silver { color: #94a3b8; }
+.lb-rank.bronze { color: #cd7f32; }
+.lb-name { font-weight: 600; }
+.lb-score { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+
+.achievements { background: var(--bg-card); border: 1px solid var(--border-dim);
+  border-radius: var(--radius); padding: 24px; }
+.achievement-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  margin-bottom: 16px; }
+.achievement-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.achievement {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; background: rgba(255,255,255,0.02);
+  border-radius: var(--radius-sm); border: 1px solid var(--border-dim);
+}
+.achievement.locked { opacity: 0.4; }
+.ach-icon { font-size: 1.4rem; }
+.ach-name { font-size: 0.78rem; font-weight: 600; }
+.ach-desc { font-size: 0.65rem; color: var(--text-muted); }
+
+/* ─── MEMBERSHIP TIERS ─── */
+.tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.tier-card {
+  background: var(--bg-card); border: 1px solid var(--border-dim);
+  border-radius: var(--radius); padding: 32px 24px;
+  text-align: center; transition: var(--transition); position: relative;
+}
+.tier-card:hover { border-color: var(--border-active); transform: translateY(-4px); }
+.tier-card.featured { border-color: var(--accent); }
+.tier-card.featured::before {
+  content: 'MOST POPULAR'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #000; padding: 2px 14px; border-radius: 100px;
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em;
+}
+.tier-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.tier-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.tier-price { font-family: var(--font-display); font-size: 2rem; font-weight: 900; margin-bottom: 4px; }
+.tier-period { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 20px; }
+.tier-features { list-style: none; text-align: left; margin-bottom: 24px; }
+.tier-features li { font-size: 0.8rem; color: var(--text-dim); padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03); display: flex; align-items: center; gap: 8px; }
+.tier-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+.btn-tier {
+  width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-dim);
+  background: transparent; color: var(--text); font-weight: 600; font-size: 0.85rem;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-tier:hover { border-color: var(--accent); color: var(--accent); }
+.tier-card.featured .btn-tier { background: var(--accent); color: #000; border-color: var(--accent); }
+.tier-card.featured .btn-tier:hover { background: #00ffa8; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg-surface); border-top: 1px solid var(--border-dim);
+  padding: 60px 24px 30px; position: relative; z-index: 2;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand .logo { font-size: 1.2rem; margin-bottom: 12px; display: block; }
+.footer-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 16px; }
+.footer-title { font-weight: 700; font-size: 0.8rem; margin-bottom: 16px;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a { color: var(--text-dim); text-decoration: none; font-size: 0.8rem;
+  transition: color 0.15s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid var(--border-dim); padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.75rem; color: var(--text-muted); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .stats-bar-inner { grid-template-columns: repeat(3, 1fr); }
+  .stat-cell:nth-child(4), .stat-cell:nth-child(5) { display: none; }
+  .games-grid { grid-template-columns: 1fr; }
+  .engines-grid { grid-template-columns: repeat(2, 1fr); }
+  .leaderboard { grid-template-columns: 1fr; }
+  .tiers-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-cell:nth-child(3) { display: none; }
+  .engines-grid { grid-template-columns: 1fr; }
+  .tiers-grid { grid-template-columns: 1fr; }
+  .header-nav { display: none; }
+  .cmd-trigger span { display: none; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .lb-header, .lb-row { grid-template-columns: 40px 1fr 80px 80px; }
+  .lb-header > *:last-child, .lb-row > *:last-child { display: none; }
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- BOOT SEQUENCE -->
+<div id="boot-overlay">
+  <div class="boot-hex"></div>
+  <div class="boot-title">DAZZABLOX AI</div>
+  <div class="boot-bar-track"><div class="boot-bar-fill" id="bootBar"></div></div>
+  <div class="boot-stats">
+    <span><span class="val" id="bootAgents">0</span>AGENTS</span>
+    <span><span class="val" id="bootModels">0</span>MODELS</span>
+    <span><span class="val" id="bootIQ">0</span>SWARM IQ</span>
+  </div>
+  <div class="boot-log" id="bootLog"></div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- COMMAND MENU -->
+<div class="cmd-overlay" id="cmdOverlay">
+  <div class="cmd-box">
+    <div class="cmd-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="cmd-input" id="cmdInput" placeholder="Search games, agents, commands..." autocomplete="off">
+      <span class="cmd-kbd">ESC</span>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="https://ai-dazzablox.online" class="logo">DAZZABLOX AI</a>
+    <nav class="header-nav">
+      <a href="#games" class="nav-link active">Games</a>
+      <a href="#engines" class="nav-link">AI Engines</a>
+      <a href="#leaderboard" class="nav-link">Leaderboard</a>
+      <a href="#membership" class="nav-link">Membership</a>
+      <a href="https://ai-dazzablox.online/agents" class="nav-link">Agents</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cmd-trigger" onclick="openCmd()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Search</span>
+        <span class="cmd-kbd">⌘K</span>
+      </button>
+      <a href="ai-keno.html" class="btn-primary">🎮 Play Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> 500 AI AGENTS ONLINE</div>
+    <h1 class="hero-title">
+      The Future of<br><span class="gradient">AI Casino Gaming</span>
+    </h1>
+    <p class="hero-desc">
+      Two game engines. Six AI models. One transparent architecture.
+      Powered by the Hermes Swarm — 500 intelligent agents analyzing odds,
+      optimizing draws, and delivering elite gaming experiences.
+    </p>
+    <div class="hero-actions">
+      <a href="ai-keno.html" class="btn-hero primary">🎲 Play AI Keno</a>
+      <a href="ai-crosslotto.html" class="btn-hero primary" style="background:var(--purple);color:#fff;">🎯 Play AI CrossLotto</a>
+      <a href="#engines" class="btn-hero secondary">View AI Engines →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-cell">
+      <div class="stat-value green" id="statAgents">500</div>
+      <div class="stat-label">Active Agents</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value blue" id="statDraws">0</div>
+      <div class="stat-label">Total Draws Today</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value gold" id="statJackpot">$0</div>
+      <div class="stat-label">Combined Jackpots</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value purple" id="statPlayers">0</div>
+      <div class="stat-label">Players Online</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value pink" id="statWinRate">0%</div>
+      <div class="stat-label">Avg Win Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES SECTION -->
+<section class="section" id="games">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-badge">🎰 MEMBERSHIP-GATED GAMES</div>
+      <h2 class="section-title">Two AI Game Engines. One Transparent Architecture.</h2>
+      <p class="section-desc">Casino-grade demo experiences powered by Claude Opus 4, Gemini 2.5 Pro, and OpenAI Codex. Every draw is auditable.</p>
+    </div>
+
+    <div class="games-grid">
+      <!-- AI KENO -->
+      <a href="ai-keno.html" class="game-card">
+        <div class="game-visual keno">
+          <div class="game-live-badge"><span class="dot"></span> LIVE</div>
+          <div class="game-jackpot">💎 $847,291</div>
+          <div class="game-icon">🎲</div>
+        </div>
+        <div class="game-body">
+          <div class="game-category">— Casino Engine Alpha</div>
+          <h3 class="game-name">AI Keno</h3>
+          <p class="game-desc">A keno engine where the AI agent structures draw probabilities and publishes the full odds table. The backend is auditable — members see exactly how selections are scored.</p>
+          <div class="game-features">
+            <span class="game-tag">4 Game Modes</span>
+            <span class="game-tag">Casino Chips</span>
+            <span class="game-tag">Auto-Play</span>
+            <span class="game-tag">Hot/Cold Tracking</span>
+            <span class="game-tag">30,000x Multi</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-stats">
+              <div class="game-stat"><div class="game-stat-val" style="color:var(--accent)">80</div><div class="game-stat-label">Numbers</div></div>
+              <div class="game-stat"><div class="game-stat-val" style="color:var(--gold)">4</div><div class="game-stat-label">Modes</div></div>
+              <div class="game-stat"><div class="game-stat-val" style="color:var(--primary)">4</div><div class="game-stat-label">Speeds</div></div>
+            </div>
+            <button class="game-play-btn">Play Now →</button>
+          </div>
+        </div>
+      </a>
+
+      <!-- AI CROSSLOTTO -->
+      <a href="ai-crosslotto.html" class="game-card">
+        <div class="game-visual lotto">
+          <div class="game-live-badge"><span class="dot"></span> LIVE</div>
+          <div class="game-jackpot">👑 $2,847,193</div>
+          <div class="game-icon">🎯</div>
+        </div>
+        <div class="game-body">
+          <div class="game-category">— Casino Engine Omega</div>
+          <h3 class="game-name">AI CrossLotto</h3>
+          <p class="game-desc">A multi-draw lottery variant where the agent dynamically recalculates cross-market odds in real time. Membership tiers unlock additional draw frequencies and odds transparency reports.</p>
+          <div class="game-features">
+            <span class="game-tag">6 Global Markets</span>
+            <span class="game-tag">Mega Jackpot</span>
+            <span class="game-tag">Cross-Market Odds</span>
+            <span class="game-tag">Auto-Draw</span>
+            <span class="game-tag">200,000x Jackpot</span>
+          </div>
+          <div class="game-footer">
+            <div class="game-stats">
+              <div class="game-stat"><div class="game-stat-val" style="color:var(--purple)">45</div><div class="game-stat-label">Numbers</div></div>
+              <div class="game-stat"><div class="game-stat-val" style="color:var(--gold)">6</div><div class="game-stat-label">Markets</div></div>
+              <div class="game-stat"><div class="game-stat-val" style="color:var(--pink)">1</div><div class="game-stat-label">Powerball</div></div>
+            </div>
+            <button class="game-play-btn">Play Now →</button>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AI ENGINES -->
+<section class="section" id="engines" style="background: rgba(255,255,255,0.01);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-badge">⚡ HERMES SWARM INTELLIGENCE</div>
+      <h2 class="section-title">Six AI Models. Infinite Possibilities.</h2>
+      <p class="section-desc">Every game draw is processed through a multi-model consensus engine for maximum fairness and intelligence.</p>
+    </div>
+    <div class="engines-grid" id="enginesGrid"></div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="section" id="leaderboard">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-badge">🏆 TOP PLAYERS</div>
+      <h2 class="section-title">Leaderboard</h2>
+    </div>
+    <div class="leaderboard">
+      <div class="lb-table">
+        <div class="lb-header"><div>#</div><div>Player</div><div>Score</div><div>Wins</div><div>Win Rate</div></div>
+        <div id="lbRows"></div>
+      </div>
+      <div class="achievements">
+        <h3 class="achievement-title">🎖️ Achievements</h3>
+        <div class="achievement-grid" id="achievementGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="section" id="membership" style="background: rgba(255,255,255,0.01);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-badge">💎 MEMBERSHIP TIERS</div>
+      <h2 class="section-title">Unlock the Full AI Gaming Experience</h2>
+      <p class="section-desc">Three tiers designed for every type of player. All tiers include full odds transparency.</p>
+    </div>
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-icon">🎮</div>
+        <div class="tier-name">EXPLORER</div>
+        <div class="tier-price" style="color:var(--primary)">FREE</div>
+        <div class="tier-period">Forever</div>
+        <ul class="tier-features">
+          <li>AI Keno Classic Mode</li>
+          <li>AI CrossLotto Single Market</li>
+          <li>Basic Odds Table</li>
+          <li>5 Daily Demo Draws</li>
+          <li>Community Leaderboard</li>
+        </ul>
+        <button class="btn-tier" onclick="showToast('🎮 Explorer activated! Start playing now.','success')">Get Started</button>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-icon">👑</div>
+        <div class="tier-name">ELITE</div>
+        <div class="tier-price" style="color:var(--accent)">$29</div>
+        <div class="tier-period">per month</div>
+        <ul class="tier-features">
+          <li>All 4 Keno Game Modes</li>
+          <li>6 Global CrossLotto Markets</li>
+          <li>Full Odds Transparency Reports</li>
+          <li>Unlimited Demo Draws</li>
+          <li>Auto-Play & Turbo Mode</li>
+          <li>Priority AI Model Access</li>
+          <li>Achievement Badges</li>
+        </ul>
+        <button class="btn-tier" onclick="showToast('👑 Elite tier coming soon! You\'ll be first in line.','info')">Join Waitlist</button>
+      </div>
+      <div class="tier-card">
+        <div class="tier-icon">💎</div>
+        <div class="tier-name">OPERATOR</div>
+        <div class="tier-price" style="color:var(--gold)">Custom</div>
+        <div class="tier-period">B2B licensing</div>
+        <ul class="tier-features">
+          <li>White-Label Both Engines</li>
+          <li>Multi-Jurisdiction Compliance</li>
+          <li>Custom Branding & Themes</li>
+          <li>Dedicated Agent Cluster</li>
+          <li>API Access & Webhooks</li>
+          <li>SLA & Priority Support</li>
+          <li>Revenue Share Model</li>
+        </ul>
+        <button class="btn-tier" onclick="showToast('📧 Contact sales@dazzablox.ai for licensing.','warning')">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="https://ai-dazzablox.online" class="logo">DAZZABLOX AI</a>
+        <p class="footer-desc">AI-First Gaming Infrastructure. Two AI game engines, 500+ intelligent agents, and full odds transparency. Built in Australia.</p>
+        <p style="font-size:0.7rem;color:var(--text-muted);">© 2026 DAZZABLOX AI Gaming Pty Ltd. All rights reserved.</p>
+      </div>
+      <div>
+        <div class="footer-title">Platform</div>
+        <ul class="footer-links">
+          <li><a href="ai-keno.html">AI Keno</a></li>
+          <li><a href="ai-crosslotto.html">AI CrossLotto</a></li>
+          <li><a href="index.html">Swarm Center</a></li>
+          <li><a href="https://ai-dazzablox.online/agents">AI Agents</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="https://ai-dazzablox.online/about">About</a></li>
+          <li><a href="https://ai-dazzablox.online/contact">Contact</a></li>
+          <li><a href="https://ai-dazzablox.online/disclaimer-and-legal-rights-for-dazzablox-ai-gaming-pty-ltd">Legal & Disclaimer</a></li>
+          <li><a href="https://ai-dazzablox.online/refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Technology</div>
+        <ul class="footer-links">
+          <li><a href="#">Claude Opus 4</a></li>
+          <li><a href="#">Gemini 2.5 Pro</a></li>
+          <li><a href="#">OpenAI Codex</a></li>
+          <li><a href="https://github.com/nilbuild/developer-roadmap">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Built with 🧠 by the Hermes Swarm — 500 AI Agents</span>
+      <span>v3.0.0 · Codex Engine</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   DAZZABLOX PORTAL ENGINE v3.0 — Codex + Opus 4 + Gemini 2.5
+   ═══════════════════════════════════════════════════════════════ */
+
+// ─── BOOT SEQUENCE ───
+(function boot() {
+  const bar = document.getElementById('bootBar');
+  const agentEl = document.getElementById('bootAgents');
+  const modelEl = document.getElementById('bootModels');
+  const iqEl = document.getElementById('bootIQ');
+  const logEl = document.getElementById('bootLog');
+  const logs = [
+    'Initializing neural mesh...',
+    'Loading Claude Opus 4 engine...',
+    'Loading Gemini 2.5 Pro...',
+    'Loading OpenAI Codex...',
+    'Loading Grok 3...',
+    'Connecting Firecrawl network...',
+    'Deploying to Google Cloud...',
+    'GitHub repos linked...',
+    'Video AI engines online...',
+    'DAZZABLOX gaming agents active...',
+    'Swarm intelligence calibrated...',
+    '✅ ALL 500 AGENTS ONLINE'
+  ];
+
+  let progress = 0;
+  let logIdx = 0;
+  const interval = setInterval(() => {
+    progress += 2 + Math.random() * 3;
+    if (progress > 100) progress = 100;
+    bar.style.width = progress + '%';
+    agentEl.textContent = Math.floor(progress * 5);
+    modelEl.textContent = Math.min(6, Math.floor(progress / 16));
+    iqEl.textContent = Math.floor(progress * 99.99);
+
+    if (logIdx < logs.length && progress > (logIdx + 1) * (100 / logs.length)) {
+      const div = document.createElement('div');
+      div.textContent = logs[logIdx];
+      div.style.animationDelay = '0s';
+      if (logIdx === logs.length - 1) div.classList.add('success');
+      logEl.appendChild(div);
+      if (logEl.children.length > 6) logEl.removeChild(logEl.firstChild);
+      logIdx++;
+    }
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        document.getElementById('boot-overlay').classList.add('hidden');
+        initApp();
+      }, 600);
+    }
+  }, 50);
+})();
+
+// ─── PARTICLES ───
+function initParticles() {
+  const c = document.getElementById('particles');
+  const ctx = c.getContext('2d');
+  let w, h, particles = [];
+  const colors = ['#00e5a0', '#0f6fff', '#a855f7', '#ec4899'];
+
+  function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.5 + 0.5, color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = 0.5; ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = p.color; ctx.globalAlpha = 0.06 * (1 - dist / 100);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ─── COMMAND MENU ───
+const cmdItems = [
+  { icon: '🎲', label: 'Play AI Keno', url: 'ai-keno.html', shortcut: 'K' },
+  { icon: '🎯', label: 'Play AI CrossLotto', url: 'ai-crosslotto.html', shortcut: 'L' },
+  { icon: '🤖', label: 'Swarm Command Center', url: 'index.html', shortcut: 'S' },
+  { icon: '🏆', label: 'View Leaderboard', url: '#leaderboard' },
+  { icon: '💎', label: 'Membership Tiers', url: '#membership' },
+  { icon: '🌐', label: 'Visit AI-Dazzablox.online', url: 'https://ai-dazzablox.online' },
+  { icon: '📊', label: 'AI Agents Catalog', url: 'https://ai-dazzablox.online/agents' },
+  { icon: '📧', label: 'Contact', url: 'https://ai-dazzablox.online/contact' },
+];
+
+function openCmd() {
+  const overlay = document.getElementById('cmdOverlay');
+  overlay.classList.add('active');
+  document.getElementById('cmdInput').focus();
+  renderCmdResults('');
+}
+function closeCmd() { document.getElementById('cmdOverlay').classList.remove('active'); }
+
+function renderCmdResults(query) {
+  const el = document.getElementById('cmdResults');
+  const filtered = query ? cmdItems.filter(i => i.label.toLowerCase().includes(query.toLowerCase())) : cmdItems;
+  el.innerHTML = filtered.map((item, idx) =>
+    `<div class="cmd-item ${idx === 0 ? 'active' : ''}" onclick="window.location.href='${item.url}'">
+      <span class="icon">${item.icon}</span>
+      <span class="label">${item.label}</span>
+      ${item.shortcut ? `<span class="shortcut">${item.shortcut}</span>` : ''}
+    </div>`
+  ).join('');
+}
+
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') closeCmd();
+});
+document.getElementById('cmdInput')?.addEventListener('input', (e) => renderCmdResults(e.target.value));
+document.getElementById('cmdOverlay')?.addEventListener('click', (e) => { if (e.target.id === 'cmdOverlay') closeCmd(); });
+
+// ─── TOAST ───
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  const icons = { success: '✅', info: 'ℹ️', warning: '⚠️' };
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="icon">${icons[type] || 'ℹ️'}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.classList.add('out'); setTimeout(() => toast.remove(), 300); }, 4000);
+}
+
+// ─── AI ENGINES ───
+function renderEngines() {
+  const engines = [
+    { cls: 'claude', icon: 'C4', name: 'Claude Opus 4', provider: 'Anthropic', ctx: '200K', latency: '1.2s', accuracy: '97.8%' },
+    { cls: 'gemini', icon: 'G2', name: 'Gemini 2.5 Pro', provider: 'Google', ctx: '1M', latency: '0.8s', accuracy: '96.5%' },
+    { cls: 'codex', icon: 'CX', name: 'OpenAI Codex', provider: 'OpenAI', ctx: '128K', latency: '1.0s', accuracy: '95.2%' },
+    { cls: 'grok', icon: 'G3', name: 'Grok 3', provider: 'xAI', ctx: '128K', latency: '1.4s', accuracy: '93.1%' },
+    { cls: 'llama', icon: 'L4', name: 'Llama 4', provider: 'Meta', ctx: '128K', latency: '0.6s', accuracy: '91.8%' },
+    { cls: 'deepseek', icon: 'DS', name: 'DeepSeek R1', provider: 'DeepSeek', ctx: '128K', latency: '0.9s', accuracy: '94.7%' },
+  ];
+  document.getElementById('enginesGrid').innerHTML = engines.map(e =>
+    `<div class="engine-card ${e.cls}">
+      <div class="engine-header">
+        <div class="engine-icon">${e.icon}</div>
+        <div><div class="engine-name">${e.name}</div><div class="engine-provider">${e.provider}</div></div>
+      </div>
+      <div class="engine-stats">
+        <div class="engine-metric"><div class="engine-metric-val">${e.ctx}</div><div class="engine-metric-label">Context</div></div>
+        <div class="engine-metric"><div class="engine-metric-val">${e.latency}</div><div class="engine-metric-label">Latency</div></div>
+        <div class="engine-metric"><div class="engine-metric-val">${e.accuracy}</div><div class="engine-metric-label">Accuracy</div></div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+// ─── LEADERBOARD ───
+function renderLeaderboard() {
+  const players = [
+    { name: 'CryptoKing_AU', score: 847291, wins: 342, rate: '68.4%' },
+    { name: 'LuckyDazza', score: 623104, wins: 281, rate: '72.1%' },
+    { name: 'SwarmMaster', score: 518736, wins: 256, rate: '64.8%' },
+    { name: 'QuantumAce', score: 412893, wins: 198, rate: '61.2%' },
+    { name: 'NeonPhoenix', score: 389421, wins: 187, rate: '59.7%' },
+    { name: 'VegasBot_99', score: 341876, wins: 173, rate: '57.3%' },
+    { name: 'DiamondHands', score: 298145, wins: 156, rate: '55.8%' },
+    { name: 'OzGambler', score: 267934, wins: 142, rate: '54.1%' },
+  ];
+  const rankColors = ['gold', 'silver', 'bronze'];
+  document.getElementById('lbRows').innerHTML = players.map((p, i) =>
+    `<div class="lb-row">
+      <div class="lb-rank ${rankColors[i] || ''}">${i < 3 ? ['🥇','🥈','🥉'][i] : i + 1}</div>
+      <div class="lb-name">${p.name}</div>
+      <div class="lb-score">${p.score.toLocaleString()}</div>
+      <div style="color:var(--gold)">${p.wins}</div>
+      <div style="color:var(--accent)">${p.rate}</div>
+    </div>`
+  ).join('');
+}
+
+// ─── ACHIEVEMENTS ───
+function renderAchievements() {
+  const achs = [
+    { icon: '🎯', name: 'First Draw', desc: 'Complete your first game', locked: false },
+    { icon: '🔥', name: 'Hot Streak', desc: '5 wins in a row', locked: false },
+    { icon: '💎', name: 'Jackpot Hunter', desc: 'Hit a 1000x multiplier', locked: true },
+    { icon: '🏆', name: 'Top 10', desc: 'Reach the leaderboard', locked: true },
+    { icon: '🌍', name: 'World Tour', desc: 'Play all 6 CrossLotto markets', locked: true },
+    { icon: '🤖', name: 'AI Whisperer', desc: 'Use all 6 AI models', locked: true },
+  ];
+  document.getElementById('achievementGrid').innerHTML = achs.map(a =>
+    `<div class="achievement ${a.locked ? 'locked' : ''}">
+      <div class="ach-icon">${a.icon}</div>
+      <div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>
+    </div>`
+  ).join('');
+}
+
+// ─── LIVE STATS ───
+function animateStats() {
+  const targets = { statDraws: 12847, statPlayers: 1293, statWinRate: 62 };
+  const jackpot = 3694484;
+
+  Object.entries(targets).forEach(([id, target]) => {
+    const el = document.getElementById(id);
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      if (id === 'statWinRate') el.textContent = Math.floor(current) + '%';
+      else el.textContent = Math.floor(current).toLocaleString();
+    }, 30);
+  });
+
+  // Jackpot ticker
+  let jp = jackpot;
+  const jpEl = document.getElementById('statJackpot');
+  setInterval(() => { jp += Math.random() * 50; jpEl.textContent = '$' + Math.floor(jp).toLocaleString(); }, 100);
+}
+
+// ─── INIT ───
+function initApp() {
+  initParticles();
+  renderEngines();
+  renderLeaderboard();
+  renderAchievements();
+  animateStats();
+  showToast('🚀 DAZZABLOX AI Platform loaded — 500 agents online', 'success');
+}
+</script>
+</body>
+</html>

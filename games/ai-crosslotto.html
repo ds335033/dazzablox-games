@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI CROSSLOTTO ★ DAZZABLOX City Casino — #1 AI Lottery Game 2026</title>
+<meta name="description" content="The world's most advanced AI-powered CrossLotto. 5 global markets, 253 Hermes Swarm agents, Claude Opus 4 + Gemini + Codex. Free demo play at DAZZABLOX City Casino.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04060d;--card:rgba(12,16,32,.82);--neon:#00e5a0;--blue:#0f6fff;--purple:#a855f7;--pink:#ec4899;--gold:#f59e0b;--red:#ef4444;--cyan:#06b6d4;--text:#eaecf4;--dim:#6b7194;--muted:#3a3f58;--glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.08);--r:14px;--rs:8px;--f:'Inter',sans-serif;--m:'JetBrains Mono',monospace;--d:'Orbitron',sans-serif}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:var(--f);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);border-radius:3px}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideR{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes gradFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes ballReveal{0%{transform:scale(0) rotateY(180deg);opacity:0;filter:blur(8px)}60%{transform:scale(1.2) rotateY(-10deg);filter:blur(0)}100%{transform:scale(1) rotateY(0);opacity:1}}
+@keyframes hitGlow{0%{box-shadow:0 0 0 rgba(0,229,160,0)}50%{box-shadow:0 0 30px rgba(0,229,160,.5),0 0 60px rgba(0,229,160,.2)}100%{box-shadow:0 0 15px rgba(0,229,160,.3)}}
+@keyframes jackpotGlow{0%,100%{text-shadow:0 0 20px rgba(245,158,11,.3)}50%{text-shadow:0 0 60px rgba(245,158,11,.7)}}
+@keyframes winExplode{0%{transform:scale(0);opacity:0}50%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes borderFlow{0%,100%{border-color:rgba(245,158,11,.12)}33%{border-color:rgba(15,111,255,.2)}66%{border-color:rgba(168,85,247,.18)}}
+@keyframes powerballPulse{0%,100%{box-shadow:0 0 10px rgba(245,158,11,.2)}50%{box-shadow:0 0 30px rgba(245,158,11,.5),0 0 60px rgba(245,158,11,.2)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+canvas#bgC{position:fixed;inset:0;z-index:0}
+.amb{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 70% 20%,rgba(245,158,11,.03),transparent 50%),radial-gradient(ellipse at 30% 80%,rgba(168,85,247,.03),transparent 40%)}
+
+/* TOPBAR */
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:rgba(4,6,13,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--glass)}
+.t-brand{display:flex;align-items:center;gap:8px}
+.t-icon{font-size:1.2rem;animation:float 3s infinite}
+.t-name{font-family:var(--d);font-size:.85rem;font-weight:800;letter-spacing:3px;background:linear-gradient(135deg,var(--gold),#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.t-tag{font-size:.5rem;color:var(--muted);letter-spacing:2px}
+.t-center{display:flex;gap:14px;align-items:center}
+.t-jp{display:flex;align-items:center;gap:8px;padding:4px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(255,215,0,.03));border:1px solid rgba(245,158,11,.15)}
+.t-jp-l{font-size:.5rem;color:var(--gold);font-family:var(--d);letter-spacing:2px}
+.t-jp-v{font-family:var(--d);font-size:1rem;font-weight:800;color:var(--gold);animation:jackpotGlow 3s infinite}
+.t-sw{display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.1)}
+.t-dot{width:5px;height:5px;border-radius:50%;background:var(--neon);animation:pulse 1.8s infinite;box-shadow:0 0 6px var(--neon)}
+.t-sw span{font-size:.55rem;color:var(--purple);font-family:var(--m);letter-spacing:1px}
+.t-links{display:flex;gap:6px}
+.t-lk{padding:5px 12px;border-radius:var(--rs);font-size:.65rem;color:var(--dim);transition:.2s;font-weight:500;text-decoration:none}
+.t-lk:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.t-lk.cta{background:linear-gradient(135deg,var(--neon),#00c78a);color:#000;font-weight:700;font-family:var(--d);letter-spacing:1px}
+.t-lk.cta:hover{box-shadow:0 2px 12px rgba(0,229,160,.3)}
+
+.app{max-width:1300px;margin:0 auto;padding:12px;position:relative;z-index:5}
+.lay{display:grid;grid-template-columns:1fr 280px;gap:12px}
+@media(max-width:1000px){.lay{grid-template-columns:1fr}.rp{order:-1}}
+
+/* BALANCE */
+.bbar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.bc{padding:10px;background:var(--card);border:1px solid var(--glass);border-radius:var(--r);text-align:center;backdrop-filter:blur(16px)}
+.bc-l{font-size:.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:2px}
+.bc-v{font-family:var(--d);font-size:1rem;font-weight:700}
+.cg{color:var(--neon)}.cgold{color:var(--gold)}.cp{color:var(--purple)}.cb{color:var(--blue)}.cpk{color:var(--pink)}
+
+/* MARKETS */
+.mkts{display:flex;gap:4px;margin-bottom:10px;padding:3px;background:var(--card);border:1px solid var(--glass);border-radius:var(--r)}
+.mkt{flex:1;padding:8px 4px;border-radius:10px;text-align:center;cursor:pointer;font-size:.6rem;color:var(--dim);transition:.2s;border:1px solid transparent}
+.mkt.on{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(255,215,0,.04));border-color:var(--gold);color:var(--gold)}
+.mkt:hover{color:var(--text)}
+.mkt-f{font-size:1rem;display:block;margin-bottom:1px}
+.mkt-n{font-family:var(--d);font-size:.5rem;letter-spacing:1px;font-weight:600}
+
+/* CHIPS */
+.chips{display:flex;gap:6px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.chip{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:.55rem;font-weight:800;cursor:pointer;transition:all .2s;border:3px double}
+.chip:hover{transform:scale(1.1) translateY(-3px)}
+.chip.on{transform:scale(1.15) translateY(-5px);box-shadow:0 5px 18px rgba(0,0,0,.4)}
+.ch1{background:linear-gradient(135deg,#dc2626,#ef4444);border-color:#fca5a5;color:#fff}
+.ch2{background:linear-gradient(135deg,#2563eb,#3b82f6);border-color:#93c5fd;color:#fff}
+.ch5{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7;color:#fff}
+.ch10{background:linear-gradient(135deg,#d97706,#f59e0b);border-color:#fde68a;color:#000}
+.ch25{background:linear-gradient(135deg,#7c3aed,#8b5cf6);border-color:#c4b5fd;color:#fff}
+.ch50{background:linear-gradient(135deg,#be185d,#ec4899);border-color:#f9a8d4;color:#fff}
+.ch100{background:linear-gradient(135deg,#000,#1f2937);border-color:#d4af37;color:#d4af37}
+.ch250{background:linear-gradient(135deg,#0f172a,#1e293b);border-color:#ffd700;color:#ffd700;width:48px;height:48px;font-size:.5rem}
+
+/* TICKET */
+.ticket{background:var(--card);border:1.5px solid var(--glass);border-radius:18px;padding:16px;backdrop-filter:blur(20px);position:relative;overflow:hidden;animation:borderFlow 8s infinite}
+.ticket::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),#ffd700,var(--neon),var(--purple));background-size:300%;animation:shimmer 4s linear infinite}
+.t-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.t-title{font-family:var(--d);font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.t-title .ic{font-size:1.1rem}
+.t-info{font-size:.65rem;color:var(--cyan);font-family:var(--m)}
+
+/* MAIN GRID */
+.sec{margin-bottom:12px}
+.sec-l{font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:600}
+.sec-l .dot{width:7px;height:7px;border-radius:50%}
+.lgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.ln{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.02);border:1.5px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:.72rem;font-weight:600;cursor:pointer;transition:all .15s;user-select:none}
+.ln:hover{border-color:rgba(15,111,255,.35);background:rgba(15,111,255,.06);transform:scale(1.06)}
+.ln.pk{background:linear-gradient(135deg,rgba(15,111,255,.2),rgba(0,229,160,.12));border-color:var(--blue);color:var(--neon);box-shadow:0 0 10px rgba(0,229,160,.1)}
+.ln.dr{animation:ballReveal .5s ease}
+.ln.hit{animation:hitGlow .6s ease;background:linear-gradient(135deg,rgba(0,229,160,.45),rgba(0,229,160,.2))!important;border-color:var(--neon)!important;color:#fff!important;box-shadow:0 0 20px rgba(0,229,160,.35)!important}
+.ln.ms{background:rgba(239,68,68,.04);border-color:rgba(239,68,68,.1);color:rgba(239,68,68,.35)}
+
+/* POWERBALL GRID */
+.pgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.pn{aspect-ratio:1;border-radius:50%;background:rgba(245,158,11,.03);border:2px solid rgba(245,158,11,.08);display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;color:rgba(245,158,11,.5);user-select:none}
+.pn:hover{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08);transform:scale(1.1)}
+.pn.pk{background:linear-gradient(135deg,rgba(245,158,11,.3),rgba(255,215,0,.15));border-color:var(--gold);color:#fff;box-shadow:0 0 14px rgba(245,158,11,.25);animation:powerballPulse 2s infinite}
+.pn.dr{animation:ballReveal .6s ease}
+.pn.hit{background:linear-gradient(135deg,var(--gold),#ffd700)!important;border-color:var(--gold)!important;color:#000!important;box-shadow:0 0 30px rgba(245,158,11,.5)!important}
+.pn.ms{background:rgba(239,68,68,.04);border-color:rgba(239,68,68,.1);color:rgba(239,68,68,.3)}
+
+/* ACTIONS */
+.acts{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}
+.ab{padding:10px 16px;border-radius:10px;font-family:var(--d);font-size:.65rem;font-weight:600;letter-spacing:1.5px;cursor:pointer;transition:.2s;border:none;display:flex;align-items:center;gap:5px;text-transform:uppercase}
+.ab-draw{flex:1;justify-content:center;background:linear-gradient(135deg,var(--gold),#e8a000);color:#000;font-size:.8rem;box-shadow:0 4px 20px rgba(245,158,11,.2)}
+.ab-draw:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(245,158,11,.35)}
+.ab-draw:disabled{opacity:.35;pointer-events:none;transform:none;box-shadow:none}
+.ab-draw.go{background:linear-gradient(90deg,var(--blue),var(--purple),var(--gold),var(--blue));background-size:300%;animation:shimmer 1.5s infinite;color:#fff}
+.ab-c{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.1);color:var(--red)}
+.ab-c:hover{background:rgba(239,68,68,.12)}
+.ab-q{background:rgba(15,111,255,.06);border:1px solid rgba(15,111,255,.1);color:var(--blue)}
+.ab-q:hover{background:rgba(15,111,255,.12)}
+.ab-ai{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(236,72,153,.04));border:1px solid rgba(168,85,247,.1);color:var(--purple)}
+.ab-ai:hover{background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(236,72,153,.1))}
+.ab-au{background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.1);color:var(--cyan)}
+.ab-au:hover{background:rgba(6,182,212,.12)}
+
+/* RESULT */
+.res-area{margin-top:12px;padding:14px;background:rgba(0,0,0,.2);border-radius:var(--r);border:1px solid var(--glass)}
+.res-lbl{font-size:.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.res-balls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:50px}
+.res-balls.empty{justify-content:center;color:var(--muted);font-size:.75rem;font-style:italic}
+.rb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:.8rem;font-weight:700;animation:ballReveal .45s ease;border:2px solid}
+.rb-m{background:linear-gradient(135deg,rgba(15,111,255,.15),rgba(15,111,255,.05));border-color:rgba(15,111,255,.3);color:var(--blue)}
+.rb-m.hit{background:linear-gradient(135deg,rgba(0,229,160,.4),rgba(0,229,160,.15));border-color:var(--neon);color:#fff;box-shadow:0 0 16px rgba(0,229,160,.3)}
+.rb-p{width:50px;height:50px;background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(245,158,11,.06));border-color:rgba(245,158,11,.4);color:var(--gold);font-size:.95rem}
+.rb-p.hit{background:linear-gradient(135deg,var(--gold),#ffd700);border-color:var(--gold);color:#000;box-shadow:0 0 24px rgba(245,158,11,.4)}
+.res-div{width:2px;height:35px;background:var(--glass);margin:0 4px}
+
+/* RESULT BANNER */
+.r-ban{margin-top:10px;padding:12px;border-radius:var(--r);display:none;align-items:center;justify-content:space-between;animation:fadeUp .3s}
+.r-ban.show{display:flex}
+.r-ban.win{background:rgba(0,229,160,.05);border:1px solid rgba(0,229,160,.12)}
+.r-ban.loss{background:rgba(239,68,68,.03);border:1px solid rgba(239,68,68,.06)}
+.r-left{display:flex;align-items:center;gap:8px}
+.r-ico{font-size:1.4rem}
+.r-inf{font-size:.8rem;font-weight:600}
+.r-sub{font-size:.6rem;color:var(--dim)}
+.r-amt{font-family:var(--d);font-size:1.2rem;font-weight:800}
+
+/* SPEED + MULTI */
+.ctrl-r{display:flex;gap:8px;margin-top:10px}
+.ctrl-c{flex:1;padding:10px;background:var(--card);border:1px solid var(--glass);border-radius:var(--r)}
+.ctrl-c h4{font-family:var(--d);font-size:.55rem;font-weight:600;color:var(--dim);letter-spacing:1px;margin-bottom:5px}
+.sr{display:flex;gap:3px}
+.sb{flex:1;padding:5px;border-radius:5px;background:rgba(255,255,255,.02);border:1px solid var(--glass);color:var(--muted);font-size:.58rem;cursor:pointer;font-family:var(--m);transition:.15s;text-align:center}
+.sb.on{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.06)}
+
+/* RIGHT PANEL */
+.rp{display:flex;flex-direction:column;gap:8px}
+.rpc{background:var(--card);border:1px solid var(--glass);border-radius:var(--r);padding:12px;backdrop-filter:blur(16px)}
+.rpc h3{font-family:var(--d);font-size:.63rem;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:5px;letter-spacing:1px}
+
+/* AI */
+.ai-e{border-color:rgba(168,85,247,.1);position:relative;overflow:hidden}
+.ai-tabs{display:flex;gap:2px;margin-bottom:6px}
+.ai-t{flex:1;padding:4px;border-radius:5px;text-align:center;font-size:.48rem;font-family:var(--d);cursor:pointer;transition:.15s;border:1px solid transparent;color:var(--muted)}
+.ai-t.on{background:rgba(168,85,247,.08);border-color:rgba(168,85,247,.12);color:var(--purple)}
+.ai-st{display:flex;align-items:center;gap:4px;font-size:.58rem;color:var(--purple);margin-bottom:5px}
+.ai-st .d{width:4px;height:4px;border-radius:50%;background:var(--neon);animation:pulse 1.5s infinite}
+.ai-ns{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:3px}
+.ai-n{width:25px;height:25px;border-radius:6px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.12);display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:.52rem;font-weight:600;color:var(--purple);cursor:pointer;transition:.15s}
+.ai-n:hover{transform:scale(1.1);border-color:var(--purple)}
+.ai-n.pw{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.12);color:var(--gold);border-radius:50%}
+.ai-bar{height:3px;background:rgba(255,255,255,.03);border-radius:2px;margin:4px 0;overflow:hidden}
+.ai-bar-f{height:100%;border-radius:2px;transition:width .8s;background:linear-gradient(90deg,var(--purple),var(--pink))}
+.ai-mt{display:flex;justify-content:space-between;font-size:.48rem;color:var(--muted)}
+.ai-btn{width:100%;padding:6px;margin-top:6px;border-radius:6px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.1);color:var(--purple);font-family:var(--d);font-size:.52rem;letter-spacing:1.5px;cursor:pointer;transition:.15s}
+.ai-btn:hover{background:rgba(168,85,247,.18)}
+
+/* CROSS MARKET */
+.cm-rows{display:flex;flex-direction:column;gap:5px}
+.cm-r{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.02);font-size:.65rem}
+.cm-nm{display:flex;align-items:center;gap:5px}
+.cm-f{font-size:.85rem}
+.cm-o{font-family:var(--m);color:var(--cyan);font-size:.6rem}
+.cm-ch{font-size:.5rem;padding:1px 4px;border-radius:3px}
+.cm-up{color:var(--neon);background:rgba(0,229,160,.06)}
+.cm-dn{color:var(--red);background:rgba(239,68,68,.06)}
+
+/* PAYOUTS */
+.ptbl{width:100%;border-collapse:collapse;font-size:.58rem}
+.ptbl th{text-align:left;color:var(--muted);font-weight:500;padding:3px 0;border-bottom:1px solid var(--glass);font-size:.48rem;text-transform:uppercase;letter-spacing:1px}
+.ptbl td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.02)}
+.ptbl td:last-child{text-align:right;font-family:var(--m);color:var(--gold)}
+.ptbl tr.jp td{color:var(--gold);font-weight:700;font-size:.7rem}
+
+/* STATS */
+.sgs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sg{padding:5px;background:rgba(255,255,255,.02);border-radius:var(--rs);text-align:center}
+.sg-v{font-family:var(--d);font-size:.78rem;font-weight:700}
+.sg-l{font-size:.43rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* HISTORY */
+.hscr{max-height:140px;overflow-y:auto}
+.hi{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.02);font-size:.58rem;animation:fadeUp .2s}
+.hw{color:var(--neon);font-family:var(--m);font-weight:600}
+.hl{color:var(--muted);font-family:var(--m)}
+
+/* WIN */
+.wo{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;backdrop-filter:blur(16px);flex-direction:column}
+.wo.show{display:flex}
+.cfl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cfp{position:absolute;width:8px;height:16px;top:-20px;animation:confetti 3s linear forwards}
+.wb{text-align:center;z-index:1;animation:winExplode .6s ease}
+.we{font-size:5rem;margin-bottom:8px}
+.wl{font-family:var(--d);font-size:1.2rem;color:var(--gold);letter-spacing:5px}
+.wa{font-family:var(--d);font-size:clamp(2.5rem,8vw,4.5rem);font-weight:900;background:linear-gradient(135deg,var(--gold),#ffd700,var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:8px 0}
+.wd{font-size:.85rem;color:var(--dim);margin-bottom:20px}
+.wc{padding:14px 50px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#e8a000);color:#000;font-family:var(--d);font-weight:800;border:none;cursor:pointer;font-size:.85rem;letter-spacing:3px;transition:.2s}
+.wc:hover{transform:scale(1.05)}
+
+/* TOAST */
+.ta{position:fixed;top:55px;right:14px;z-index:5000;display:flex;flex-direction:column;gap:5px}
+.ts{padding:9px 14px;border-radius:9px;backdrop-filter:blur(16px);font-size:.72rem;display:flex;align-items:center;gap:5px;animation:slideR .3s;border:1px solid;min-width:220px}
+.ts-s{background:rgba(0,229,160,.08);border-color:rgba(0,229,160,.12);color:var(--neon)}
+.ts-i{background:rgba(15,111,255,.08);border-color:rgba(15,111,255,.12);color:var(--blue)}
+.ts-w{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.12);color:var(--gold)}
+.ts.fd{opacity:0;transform:translateX(20px);transition:all .3s}
+</style>
+</head>
+<body>
+<canvas id="bgC"></canvas>
+<div class="amb"></div>
+<div class="ta" id="toasts"></div>
+
+<div class="top">
+  <div class="t-brand"><span class="t-icon">🎯</span><div><div class="t-name">CROSSLOTTO</div><div class="t-tag">DAZZABLOX CITY CASINO</div></div></div>
+  <div class="t-center">
+    <div class="t-jp"><div><div class="t-jp-l">MEGA JACKPOT</div><div class="t-jp-v" id="jpV">$2,847,291</div></div></div>
+    <div class="t-sw"><span class="t-dot"></span><span>253 AGENTS · CROSS-MARKET</span></div>
+  </div>
+  <div class="t-links"><a href="portal.html" class="t-lk">🏠 Home</a><a href="ai-keno.html" class="t-lk cta">🎲 AI KENO</a></div>
+</div>
+
+<div class="wo" id="wo"><div class="cfl" id="cfl"></div><div class="wb"><div class="we" id="we">👑</div><div class="wl" id="wll">CROSSLOTTO WIN!</div><div class="wa" id="wam">$0</div><div class="wd" id="wdt"></div><button class="wc" onclick="cWin()">COLLECT</button></div></div>
+
+<div class="app">
+  <div class="bbar">
+    <div class="bc"><div class="bc-l">Credits</div><div class="bc-v cg" id="crd">$25,000.00</div></div>
+    <div class="bc"><div class="bc-l">Bet</div><div class="bc-v cgold" id="bv">$5.00</div></div>
+    <div class="bc"><div class="bc-l">Last Win</div><div class="bc-v cp" id="lw">$0.00</div></div>
+    <div class="bc"><div class="bc-l">Session P/L</div><div class="bc-v" id="pl" style="color:var(--dim)">$0.00</div></div>
+    <div class="bc"><div class="bc-l">Draws</div><div class="bc-v cb" id="drN">0</div></div>
+  </div>
+
+  <div class="mkts">
+    <div class="mkt on" data-m="global" onclick="sMkt(this)"><span class="mkt-f">🌐</span><span class="mkt-n">GLOBAL</span></div>
+    <div class="mkt" data-m="au" onclick="sMkt(this)"><span class="mkt-f">🇦🇺</span><span class="mkt-n">AUSTRALIA</span></div>
+    <div class="mkt" data-m="us" onclick="sMkt(this)"><span class="mkt-f">🇺🇸</span><span class="mkt-n">USA</span></div>
+    <div class="mkt" data-m="uk" onclick="sMkt(this)"><span class="mkt-f">🇬🇧</span><span class="mkt-n">UK</span></div>
+    <div class="mkt" data-m="eu" onclick="sMkt(this)"><span class="mkt-f">🇪🇺</span><span class="mkt-n">EUROPE</span></div>
+    <div class="mkt" data-m="asia" onclick="sMkt(this)"><span class="mkt-f">🌏</span><span class="mkt-n">ASIA</span></div>
+  </div>
+
+  <div class="chips">
+    <div class="chip ch1" data-b="1" onclick="sChip(this)">$1</div>
+    <div class="chip ch2" data-b="2" onclick="sChip(this)">$2</div>
+    <div class="chip ch5 on" data-b="5" onclick="sChip(this)">$5</div>
+    <div class="chip ch10" data-b="10" onclick="sChip(this)">$10</div>
+    <div class="chip ch25" data-b="25" onclick="sChip(this)">$25</div>
+    <div class="chip ch50" data-b="50" onclick="sChip(this)">$50</div>
+    <div class="chip ch100" data-b="100" onclick="sChip(this)">$100</div>
+    <div class="chip ch250" data-b="250" onclick="sChip(this)">$250</div>
+  </div>
+
+  <div class="lay">
+    <div>
+      <div class="ticket">
+        <div class="t-hdr"><div class="t-title"><span class="ic">🎫</span> CROSSLOTTO TICKET</div><div class="t-info">Main: <span id="mc">0</span>/6 · PB: <span id="pc">0</span>/1</div></div>
+        <div class="sec"><div class="sec-l"><span class="dot" style="background:var(--blue)"></span> PICK 6 MAIN NUMBERS (1-45)</div><div class="lgrid" id="mg"></div></div>
+        <div class="sec"><div class="sec-l"><span class="dot" style="background:var(--gold)"></span> PICK 1 POWERBALL (1-20)</div><div class="pgrid" id="pg"></div></div>
+        <div class="acts">
+          <button class="ab ab-ai" onclick="uAI()">🧠 AI</button>
+          <button class="ab ab-q" onclick="qPick()">🎲 QUICK</button>
+          <button class="ab ab-c" onclick="clr()">✕ CLEAR</button>
+          <button class="ab ab-au" id="auBtn" onclick="tAuto()">🔄 AUTO</button>
+          <button class="ab ab-draw" id="dBtn" onclick="doDraw()" disabled>🎯 CROSS-DRAW</button>
+        </div>
+        <div class="res-area"><div class="res-lbl">CROSS-MARKET DRAW RESULTS</div><div class="res-balls empty" id="resBalls">Place bets and hit CROSS-DRAW</div></div>
+        <div class="r-ban" id="rBan"><div class="r-left"><span class="r-ico" id="rIco"></span><div><div class="r-inf" id="rInf"></div><div class="r-sub" id="rSub"></div></div></div><div class="r-amt" id="rAmt"></div></div>
+      </div>
+      <div class="ctrl-r">
+        <div class="ctrl-c"><h4>⚡ SPEED</h4><div class="sr"><button class="sb" data-s="350" onclick="sSp(this)">SLOW</button><button class="sb on" data-s="150" onclick="sSp(this)">NORM</button><button class="sb" data-s="50" onclick="sSp(this)">FAST</button><button class="sb" data-s="10" onclick="sSp(this)">TURBO</button></div></div>
+        <div class="ctrl-c"><h4>🔄 AUTO-DRAW</h4><div class="sr"><button class="sb" data-a="5" onclick="sAu(this)">5x</button><button class="sb" data-a="10" onclick="sAu(this)">10x</button><button class="sb" data-a="25" onclick="sAu(this)">25x</button><button class="sb" style="border-color:var(--red);color:var(--red)" onclick="xAu()">STOP</button></div></div>
+      </div>
+    </div>
+    <div class="rp">
+      <div class="rpc ai-e">
+        <h3 style="color:var(--purple)">🧠 HERMES CROSS-AI</h3>
+        <div class="ai-tabs"><div class="ai-t on" onclick="sAIT(this)">CLAUDE</div><div class="ai-t" onclick="sAIT(this)">GEMINI</div><div class="ai-t" onclick="sAIT(this)">CODEX</div></div>
+        <div class="ai-st"><span class="d"></span><span id="aiM">Cross-market neural analysis...</span></div>
+        <div style="font-size:.48rem;color:var(--muted);margin-bottom:3px">MAIN NUMBERS:</div>
+        <div class="ai-ns" id="aiNs"></div>
+        <div style="font-size:.48rem;color:var(--muted);margin:4px 0 2px">POWERBALL:</div>
+        <div class="ai-ns" id="aiPs"></div>
+        <div class="ai-bar"><div class="ai-bar-f" id="aiCf" style="width:0%"></div></div>
+        <div class="ai-mt"><span>Confidence</span><span id="aiCv">—</span></div>
+        <button class="ai-btn" onclick="uAI()">APPLY AI SELECTIONS</button>
+      </div>
+      <div class="rpc" style="border-color:rgba(6,182,212,.1)">
+        <h3 style="color:var(--cyan)">🌐 CROSS-MARKET ODDS</h3>
+        <div class="cm-rows" id="cmR"></div>
+      </div>
+      <div class="rpc"><h3 style="color:var(--gold)">💰 JACKPOT PAYOUTS</h3>
+        <table class="ptbl"><thead><tr><th>Match</th><th>Prize</th></tr></thead><tbody>
+          <tr class="jp"><td>6+PB</td><td>JACKPOT</td></tr>
+          <tr><td>6 Main</td><td>50,000x</td></tr>
+          <tr><td>5+PB</td><td>10,000x</td></tr>
+          <tr><td>5 Main</td><td>1,000x</td></tr>
+          <tr><td>4+PB</td><td>200x</td></tr>
+          <tr><td>4 Main</td><td>50x</td></tr>
+          <tr><td>3+PB</td><td>20x</td></tr>
+          <tr><td>3 Main</td><td>5x</td></tr>
+          <tr><td>2+PB</td><td>3x</td></tr>
+          <tr><td>1+PB</td><td>2x</td></tr>
+        </tbody></table>
+      </div>
+      <div class="rpc"><h3>📊 SESSION</h3>
+        <div class="sgs">
+          <div class="sg"><div class="sg-v cg" id="sW">$0</div><div class="sg-l">Total Won</div></div>
+          <div class="sg"><div class="sg-v cgold" id="sB">$0</div><div class="sg-l">Best Win</div></div>
+          <div class="sg"><div class="sg-v cb" id="sH">0%</div><div class="sg-l">Hit Rate</div></div>
+          <div class="sg"><div class="sg-v cp" id="sS">0</div><div class="sg-l">Win Streak</div></div>
+        </div>
+      </div>
+      <div class="rpc"><h3>📜 HISTORY</h3><div class="hscr" id="hist"><div style="font-size:.6rem;color:var(--muted);text-align:center;padding:14px">Play to see results</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let cr=25000,bt=5,mp=new Set(),pp=null,isDr=false,sp=150;
+let gN=0,tW=0,bW=0,sS=25000,tH=0,tP=0,sk=0;
+let autoN=0,autoOn=false,autoL=0;
+let aiMn=[],aiPw=null;
+const PY={'6+PB':200000,'6+0':50000,'5+PB':10000,'5+0':1000,'4+PB':200,'4+0':50,'3+PB':20,'3+0':5,'2+PB':3,'1+PB':2};
+
+function init(){bMG();bPG();gAI();rCM();iBG();tJP();
+  toast('🧠 253 Hermes agents analyzing cross-market data...','i');
+  setTimeout(()=>toast('🌐 Connected to 5 global lottery markets','s'),2000)}
+
+function iBG(){const c=document.getElementById('bgC'),x=c.getContext('2d');let ps=[];const cs=['#f59e0b','#0f6fff','#a855f7','#00e5a0','#ec4899'];
+function r(){c.width=innerWidth;c.height=innerHeight}r();addEventListener('resize',r);
+for(let i=0;i<70;i++)ps.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:cs[i%5],a:Math.random()*.1+.02});
+(function d(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle=p.c;x.globalAlpha=p.a;x.fill()});x.globalAlpha=1;requestAnimationFrame(d)})()}
+
+function bMG(){const g=document.getElementById('mg');for(let i=1;i<=45;i++){const e=document.createElement('div');e.className='ln';e.textContent=i;e.dataset.n=i;e.onclick=()=>pM(i,e);g.appendChild(e)}}
+function bPG(){const g=document.getElementById('pg');for(let i=1;i<=20;i++){const e=document.createElement('div');e.className='pn';e.textContent=i;e.dataset.n=i;e.onclick=()=>pP(i,e);g.appendChild(e)}}
+
+function pM(n,e){if(isDr)return;if(mp.has(n)){mp.delete(n);e.classList.remove('pk')}else if(mp.size<6){mp.add(n);e.classList.add('pk')}uUI()}
+function pP(n,e){if(isDr)return;document.querySelectorAll('.pn').forEach(x=>x.classList.remove('pk'));if(pp===n)pp=null;else{pp=n;e.classList.add('pk')}uUI()}
+
+function clr(){if(isDr)return;mp.clear();pp=null;document.querySelectorAll('.ln,.pn').forEach(e=>{e.className=e.classList.contains('pn')?'pn':'ln'});
+document.getElementById('resBalls').innerHTML='Place bets and hit CROSS-DRAW';document.getElementById('resBalls').classList.add('empty');
+document.getElementById('rBan').classList.remove('show');uUI()}
+
+function qPick(){if(isDr)return;clr();const p=Array.from({length:45},(_,i)=>i+1);for(let i=0;i<6;i++){const idx=Math.floor(Math.random()*p.length);mp.add(p.splice(idx,1)[0])}pp=Math.floor(Math.random()*20)+1;
+document.querySelectorAll('.ln').forEach(e=>{if(mp.has(+e.dataset.n))e.classList.add('pk')});document.querySelector(`.pn[data-n="${pp}"]`)?.classList.add('pk');uUI()}
+
+function gAI(){aiMn=[];const p=Array.from({length:45},(_,i)=>i+1);const hot=[3,7,12,23,31,38,42,19,28,44];
+for(let i=0;i<6;i++){if(Math.random()>.3&&hot.length)aiMn.push(hot.splice(Math.floor(Math.random()*hot.length),1)[0]);
+else{let n;do{n=p[Math.floor(Math.random()*p.length)]}while(aiMn.includes(n));aiMn.push(n)}}aiMn.sort((a,b)=>a-b);aiPw=Math.floor(Math.random()*20)+1;rAI()}
+function rAI(){document.getElementById('aiNs').innerHTML=aiMn.map(n=>`<div class="ai-n" onclick="aM(${n})">${n}</div>`).join('');
+document.getElementById('aiPs').innerHTML=`<div class="ai-n pw" onclick="aP(${aiPw})">${aiPw}</div>`;
+const c=(78+Math.random()*18).toFixed(1);document.getElementById('aiCf').style.width=c+'%';document.getElementById('aiCv').textContent=c+'%'}
+function aM(n){if(!isDr&&mp.size<6&&!mp.has(n)){mp.add(n);document.querySelector(`.ln[data-n="${n}"]`)?.classList.add('pk');uUI()}}
+function aP(n){if(!isDr){document.querySelectorAll('.pn').forEach(e=>e.classList.remove('pk'));pp=n;document.querySelector(`.pn[data-n="${n}"]`)?.classList.add('pk');uUI()}}
+function uAI(){if(isDr)return;clr();aiMn.forEach(n=>{mp.add(n);document.querySelector(`.ln[data-n="${n}"]`)?.classList.add('pk')});pp=aiPw;document.querySelector(`.pn[data-n="${aiPw}"]`)?.classList.add('pk');uUI();toast('🧠 AI selections applied','s')}
+function sAIT(e){document.querySelectorAll('.ai-t').forEach(t=>t.classList.remove('on'));e.classList.add('on');const nm=['Claude Opus 4 analyzing...','Gemini 2.5 Pro processing...','Codex computing...'];document.getElementById('aiM').textContent=nm[[...document.querySelectorAll('.ai-t')].indexOf(e)];gAI()}
+
+function rCM(){const m=[{f:'🇦🇺',n:'Australia',o:'1:8.14M',c:'+0.3%',u:1},{f:'🇺🇸',n:'USA Mega',o:'1:302.5M',c:'-0.1%',u:0},{f:'🇬🇧',n:'UK National',o:'1:45.0M',c:'+0.5%',u:1},{f:'🇪🇺',n:'EuroMillions',o:'1:139.8M',c:'+0.2%',u:1},{f:'🌏',n:'Asia Pacific',o:'1:22.1M',c:'-0.4%',u:0}];
+document.getElementById('cmR').innerHTML=m.map(x=>`<div class="cm-r"><div class="cm-nm"><span class="cm-f">${x.f}</span>${x.n}</div><span class="cm-o">${x.o}</span><span class="cm-ch ${x.u?'cm-up':'cm-dn'}">${x.c}</span></div>`).join('')}
+
+function sChip(e){if(isDr)return;bt=+e.dataset.b;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.classList.add('on');document.getElementById('bv').textContent='$'+bt.toFixed(2)}
+function sMkt(e){document.querySelectorAll('.mkt').forEach(m=>m.classList.remove('on'));e.classList.add('on')}
+function sSp(e){document.querySelectorAll('.sr .sb:not([data-a])').forEach(s=>s.classList.remove('on'));e.classList.add('on');sp=+e.dataset.s}
+function sAu(e){autoN=+e.dataset.a;document.querySelectorAll('[data-a]').forEach(b=>b.classList.remove('on'));e.classList.add('on')}
+function tAuto(){if(isDr||mp.size<6||pp===null)return;if(autoOn){xAu();return}if(!autoN){toast('Select auto count first','w');return}autoOn=true;autoL=autoN;document.getElementById('auBtn').textContent='⏹ ('+autoL+')';doAutoR()}
+function xAu(){autoOn=false;autoL=0;document.getElementById('auBtn').textContent='🔄 AUTO'}
+function doAutoR(){if(!autoOn||autoL<=0||cr<bt){xAu();return}autoL--;document.getElementById('auBtn').textContent='⏹ ('+autoL+')';doDraw(true)}
+
+function doDraw(fromA=false){
+if(isDr||mp.size<6||pp===null)return;if(cr<bt){toast('Not enough credits!','w');xAu();return}
+isDr=true;cr-=bt;
+document.querySelectorAll('.ln').forEach(e=>e.classList.remove('dr','hit','ms'));
+document.querySelectorAll('.pn').forEach(e=>e.classList.remove('dr','hit','ms'));
+document.getElementById('rBan').classList.remove('show');
+const btn=document.getElementById('dBtn');btn.classList.add('go');btn.textContent='DRAWING...';btn.disabled=true;
+const rb=document.getElementById('resBalls');rb.classList.remove('empty');rb.innerHTML='';
+
+const pool=Array.from({length:45},(_,i)=>i+1),dMain=[];
+for(let i=0;i<6;i++){const idx=Math.floor(Math.random()*pool.length);dMain.push(pool.splice(idx,1)[0])}dMain.sort((a,b)=>a-b);
+const dPwr=Math.floor(Math.random()*20)+1;
+
+let idx=0,mH=0;
+const iv=setInterval(()=>{
+if(idx<6){const n=dMain[idx];const h=mp.has(n);if(h)mH++;
+const ge=document.querySelector(`.ln[data-n="${n}"]`);if(ge){ge.classList.add('dr');ge.classList.add(h?'hit':'ms')}
+const b=document.createElement('div');b.className='rb rb-m'+(h?' hit':'');b.textContent=n;rb.appendChild(b);
+}else if(idx===6){const d=document.createElement('div');d.className='res-div';rb.appendChild(d)}
+else if(idx===7){const h=pp===dPwr;
+const ge=document.querySelector(`.pn[data-n="${dPwr}"]`);if(ge){ge.classList.add('dr');ge.classList.add(h?'hit':'ms')}
+const b=document.createElement('div');b.className='rb rb-p'+(h?' hit':'');b.textContent=dPwr;rb.appendChild(b);
+clearInterval(iv);setTimeout(()=>fin(dMain,dPwr,mH,pp===dPwr,fromA),350)}
+idx++},sp)}
+
+function fin(dM,dP,mH,pH,fromA){
+const k=mH+'+'+(pH?'PB':'0');const mult=PY[k]||0;const win=mult*bt;
+cr+=win;gN++;tH+=mH+(pH?1:0);tP+=7;const pl=cr-sS;
+
+if(win>0){tW+=win;if(win>bW)bW=win;sk++;document.getElementById('lw').textContent='+$'+win.toFixed(2);document.getElementById('lw').style.color='var(--neon)';
+sRes(true,mH,pH,win,mult);
+if(mult>=200)sWin(win,mH,pH,mult);else toast('🎉 Won $'+win.toFixed(2),'s');
+}else{sk=0;document.getElementById('lw').textContent='$0.00';document.getElementById('lw').style.color='var(--dim)';sRes(false,mH,pH,0,0)}
+
+document.getElementById('crd').textContent='$'+cr.toFixed(2);
+document.getElementById('drN').textContent=gN;
+document.getElementById('pl').textContent=(pl>=0?'+':'')+('$'+pl.toFixed(2));
+document.getElementById('pl').style.color=pl>=0?'var(--neon)':'var(--red)';
+document.getElementById('sW').textContent='$'+tW.toFixed(0);
+document.getElementById('sB').textContent='$'+bW.toFixed(0);
+document.getElementById('sH').textContent=tP>0?(tH/tP*100).toFixed(1)+'%':'0%';
+document.getElementById('sS').textContent=sk;
+aHist(mH,pH,win);gAI();
+
+isDr=false;const btn=document.getElementById('dBtn');btn.classList.remove('go');btn.textContent='🎯 CROSS-DRAW';btn.disabled=false;
+if(fromA&&autoOn&&autoL>0)setTimeout(doAutoR,500);else if(fromA)xAu()}
+
+function sRes(w,mH,pH,win,mult){
+const b=document.getElementById('rBan');b.className='r-ban show '+(w?'win':'loss');
+document.getElementById('rIco').textContent=w?'🎉':'😔';
+document.getElementById('rInf').textContent=w?`${mH}/6 main${pH?' + Powerball':''} matched!`:`${mH}/6${pH?' + PB':''} — no payout`;
+document.getElementById('rSub').textContent=w?mult.toLocaleString()+'x multiplier':'Better luck next draw';
+document.getElementById('rAmt').textContent=w?'+$'+win.toFixed(2):'';document.getElementById('rAmt').style.color=w?'var(--neon)':'var(--red)'}
+
+function sWin(a,mH,pH,mult){
+document.getElementById('wam').textContent='$'+a.toLocaleString(undefined,{minimumFractionDigits:2});
+document.getElementById('wdt').textContent=`${mH}/6 main numbers${pH?' + Powerball':''} · ${mult.toLocaleString()}x multiplier`;
+document.getElementById('we').textContent=mult>=10000?'💎':mult>=1000?'👑':'🎉';
+document.getElementById('wll').textContent=mult>=10000?'MEGA JACKPOT!':mult>=1000?'CROSSLOTTO JACKPOT!':'BIG WIN!';
+document.getElementById('wo').classList.add('show');
+const cl=document.getElementById('cfl');cl.innerHTML='';const cs=['#f59e0b','#ffd700','#00e5a0','#0f6fff','#a855f7','#ec4899','#ef4444'];
+for(let i=0;i<60;i++){const p=document.createElement('div');p.className='cfp';p.style.cssText=`left:${Math.random()*100}%;background:${cs[i%7]};animation-delay:${Math.random()*2}s;animation-duration:${2+Math.random()*2}s`;cl.appendChild(p)}}
+function cWin(){document.getElementById('wo').classList.remove('show')}
+
+function aHist(mH,pH,win){const l=document.getElementById('hist');if(l.querySelector('div[style]'))l.innerHTML='';const e=document.createElement('div');e.className='hi';e.innerHTML=`<span>${mH}/6${pH?' +PB':''}</span><span class="${win>0?'hw':'hl'}">${win>0?'+$'+win.toFixed(0):'-$'+bt.toFixed(0)}</span>`;l.insertBefore(e,l.firstChild);if(l.children.length>30)l.lastChild.remove()}
+
+function uUI(){document.getElementById('mc').textContent=mp.size;document.getElementById('pc').textContent=pp!==null?1:0;document.getElementById('dBtn').disabled=mp.size<6||pp===null}
+
+function toast(m,t='i'){const e=document.createElement('div');e.className='ts ts-'+(t==='s'?'s':t==='w'?'w':'i');e.textContent=m;document.getElementById('toasts').appendChild(e);setTimeout(()=>{e.classList.add('fd');setTimeout(()=>e.remove(),300)},3500)}
+
+function tJP(){let v=2847291;setInterval(()=>{v+=Math.floor(Math.random()*100)+10;document.getElementById('jpV').textContent='$'+v.toLocaleString()},2500)}
+
+init();
+</script>
+</body>
+</html>
